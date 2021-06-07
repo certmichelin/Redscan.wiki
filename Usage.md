@@ -117,3 +117,60 @@ Define hostname §HOSTNAME§
 
 > When deploying please change certs, OIDCSSLValidateServer, OIDCCryptoPassphrase, OIDCProviderMetadataUR
 > OIDCClientSecret when deploying.
+
+# Unleashing the Beast
+
+Now that every services are up and running, go to https://yourserverip:443, to be welcome by Rproxy and Keycloack redirection/authentication page. You can now access to Magellan.
+
+## Usecase
+
+First of all, you need a basic knowledge of the target. It can be expressed as a BRAND (google, microsoft...) or as MASTER_DOMAINS.
+Go to Magellan in the brands section and click on CREATE BRAND button to display options:
+
+- Brand / Cie : generalist name of the target
+- Is in scope?: If it's in scope, Redscan will perform operation on it. If no, Redscan will not interact with it
+
+Redscan will perform horizontal recon based on his workers feeding MASTER_DOMAINS index with new Entry.
+
+> If Brand is in scope, it doesn't imply that the MASTER_DOMAINS found are in scope.
+> It need a human assertion du to the numerous finding and legal reason.
+
+As mentioned, you can also passed directly MASTER_DOMAINS:
+
+- Root domain name of the target: microsoft.com, google.com
+- Is in scope?: Differ from the brand one, they are not bind.
+
+Redscan will perform the Recon Phase accordingly to every MASTER_DOMAINS in SCOPE, and feed the datalake with DOMAINS, the child entity of MASTER_DOMAINS.
+
+At this stage, several Redscan Specialized Workers keep on running on the MASTER_DOMAINS such as OSINT tools, credentials leaking, open bucket, Cyber Squatting prevention, Domain and subdomains Takeover, Open Slack, Code leakage on github, DNS Records...
+
+Each worker will upsert(update-insert) result in the associated index. For exemple if an Open S3 Bucket (Plugin Cloud_Enum) is found on example.com, the index example.com will have his index upserted by a new field called "CloudEnum" with json formatted result.
+
+Some of these workers will eventually trigger Alert and Vulnerability Worker. Refer to [this document below](#interact-with-the-datalake).
+
+### Datavisualisation
+
+in order to visualize data you could use:
+
+- Elasticsearch direct call (Not recommanded)
+- Kibana for macro-monitoring and filtering data
+- Magellan for asset and scope managment. It include:
+  - Brands managment
+  - Master Domains managment
+  - Vulnerabilities Managment (Acknowled, false positive)
+  - Scope Managment
+  - Timestamped Event
+  - A searching toolbar
+- REST API: NOT YET IMPLEMENTED
+
+### Mintoring, logging and debugging
+
+Redscan used mainly openjdk:8-jre as main OS for workers that's why it uses log4j2 as maven logging solution. It implies that each worker have its own log4j2.xml config file for a correct monitoring. Each worker will create independant log_file, also index in elasticsearch and kibana so you can easily monitor event  and apply filters based on log level:
+
+- INFO
+- ERROR
+- WARN
+
+All Redscan Event are monitored through this way by using timestamped event.
+
+For monitoring container and docker status, please install dockerprom solutions as it's provided an exhaustiv set of tools for visualation
