@@ -45,4 +45,5 @@
   * [PASSIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-Creation#passive)
   * [ACTIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-Creation#active)
 * [TROUBLESHOOTING](https://github.com/certmichelin/Redscan/wiki/Troubleshooting)
-* [LICENSE](https://github.com/certmichelin/Redscan/wiki/License
+* [LICENSE](https://github.com/certmichelin/Redscan/wiki/License)
+* [One Page Anchored Doc](https://github.com/certmichelin/Redscan/wiki/One-Page-Doc)
