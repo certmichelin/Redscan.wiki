@@ -2,6 +2,22 @@
 
 Historically build by the CI/CD solution integrated with GitHub (known as git hub actions), this is the recommended approach from building it from scratch. This developing method excels at protecting credentials, keys, while sharing them with other Workers building them on the fly.
 
+## Requirements
+
+- Locally (small instance):
+  - At least 16 giB RAM
+  - At least I5-9x
+  - Docker (with full permission (writting on disk, share repo...))
+  - python3
+- Remotely (Prod instance):
+  - python3
+  - A Big VM:
+    - 64 giB RAM
+    - 4 badass Core
+    - You can expect 70 GiB by month for 15 "big" brands and plugins raw data on disk + size of containers
+  - Or small bees VM:
+    - NO YET IMPLEMENTED
+
 ### FULL RED
 
 We recommend that you:
