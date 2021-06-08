@@ -33,7 +33,7 @@ Magellan excels at the vulnerabilities assertion as it is providing a simple and
 A Vulnerability in Magellan has:
 - **Creation Date**: When the vulnerability first appear
 - **Last Seed Date**: When the vulnerability has been seen the last time (use in concordance with Fixed field)
-- **ACK**: Is the vulnerability has been by a Human User? If yes, then the vuln is Aknowledged
+- **ACK**: Is the vulnerability has been seen by a Human User? If yes, then the vuln is Aknowledged
 - **False positive**: Is the vuln is a false positive? It has been asserted by the user if ACK
 - **Fixed**: If the vuln has been fixed, asserted by useer
 
