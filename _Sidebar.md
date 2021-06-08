@@ -42,7 +42,7 @@
   * [Pom.xml](https://github.com/certmichelin/Redscan/wiki/Plugin-Creation#pom.xml)
   * [Integration with Core](https://github.com/certmichelin/Redscan/wiki/Plugin-Creation#integration-with-core)
 * [Plugin List](https://github.com/certmichelin/Redscan/wiki/Plugin-List)
-  * [PASSIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-Listr#passive)
+  * [PASSIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-List#passive)
   * [ACTIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-List#active)
 * [TROUBLESHOOTING](https://github.com/certmichelin/Redscan/wiki/Troubleshooting)
 * [LICENSE](https://github.com/certmichelin/Redscan/wiki/License)
