@@ -38,6 +38,4 @@
 
 # Other
 
-Detials applicaiton:
-- magellan
-- kibana
+
