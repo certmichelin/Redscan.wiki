@@ -25,6 +25,14 @@ Kibana is used for displaying massive data by aggregating them through dashboard
 
 ## Magellan
 
+Magellan is the main interaction service with Redscan. It manages Brands, master domains, domains, vulnerabilities as well as displaying filtering result based on the search bar and the available filters.
+
+In addition Magellan is vastly used for scope management. Brands has only one input (is the brands is in scope or not) whereas Master domains and domains have:
+
+- **Reviewed**: Is the master domains or the domains has been reviewed by Human User responsible for asserted the ownership of the target
+- **In Scope**: Set Redscan allowance to interact with the target. Used in conjunction with Reviewed to know which targets to assert ownership.
+
+
 As previously said, Magellan is used in the Recon Phase mainly for scope management and asset inventory.
 It also can be used as a front-end application for the second phase, aka Hunt Phase.
 
