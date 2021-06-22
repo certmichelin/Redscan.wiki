@@ -9,8 +9,23 @@ Here are the services needed for a basic usage.
 * Magellan : Front End Asset Management
 * Kibana : Dashboarding the results
 
+### Add scope
+Go to Magellan and start to add a brand.
 
-Go to Magellan and start to add 
+Once you add a brand some workers will start automatically to try to find `<brand>.<TLD>`.
+
+Then you can go to master domain and set as inscope domains you want to recon and scan.
+
+### Data visualisation
+
+In Magellan you will also find what has been identified as vulnerabilities but you can have more data if you go to Kibana.
+
+Go to `https://localhost` and to Kibana.
+
+You will find different Dashboard:
+
+
+
 
 
 You will find the different services.
