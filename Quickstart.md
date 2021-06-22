@@ -18,3 +18,7 @@ python3 red.py --run
 ```
 
 Connect to https://localhost/
+Demo credetnials are `demo:demo`
+
+Go to Magellan to add a masterdomain to your scope or a brand.
+
