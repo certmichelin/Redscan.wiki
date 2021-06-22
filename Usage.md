@@ -40,21 +40,21 @@ You will find different Dashboard:
 |DV Dashboard| A dashboard used for retrieving correlate informations|
 
 
-### Advance Usage
+## Advanced Usage
 
-#### Monitoring
-##### Log Dashboard
+### Monitoring
+#### Log Dashboard
   Logs from worker execution are accessible in a Kibana Dashboard called `Log Dashboard`.
 
-##### Dockprom
+#### Dockprom
   If you want to monitor the Host and container infrastructure you can check data in dockprom :  `http://localhost:3000`
 
-##### RabbitMQ
+#### RabbitMQ
   If you want to check the queue usage you can go to rabbitMQ admin interaface from the homepage and connect with `guest:guest`
 
-#### Deployment
+### Deployment
 
-##### Configuration
+#### Configuration
   If you want to deploy it you **MUST NOT** use demo mode and not use default configuration.
 
   Take example of the `demo/localhost.conf` to set your own secret and hostname information.
@@ -65,8 +65,8 @@ You will find different Dashboard:
 python3 red.py --init --init-variables-file='<YOUR_CONF_FILE>'
 ```
 
-##### Keycloak account
+#### Keycloak account
   In order to create user account for Redscan, go to keycloak administration with credentials provided in your conf file.
 
-##### Secrets
+#### Secrets
   Some worker use some API key to have more findings you can configure them in conf subdirectory. Example `conf/redscan-subfinder/app/config.yaml`
