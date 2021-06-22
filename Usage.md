@@ -40,5 +40,24 @@ You will find different Dashboard:
 |DV Dashboard| A dashboard used for retrieving correlate informations|
 
 
+### Advance Usage
+
+#### Monitoring
+##### Log Dashboard
+  Logs from worker execution are accessible in a Kibana Dashboard called `Log Dashboard`.
+
+##### Dockprom
+  If you want to monitor the Host and container infrastructure you can check data in dockprom :  `http://localhost:3000`
+
+##### RabbitMQ
+  If you want to check the queue usage you can go to rabbitMQ admin interaface from the homepage and connect with `guest:guest`
+
+#### Deployment
+
+##### Configuration
+  If you want to deploy it you *MUST NOT* use demo mode and not use default configuration.
 
 
+
+##### Keycloak account
+##### Secret
