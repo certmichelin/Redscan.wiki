@@ -12,8 +12,9 @@ git clone github.com/certmichelin/Redscan.git
 cd Redscan/
 
 #Not secure. Only use this for demo
-python3 red.py --setup-demo
-python3 red.py --run
+python red.py --install-dockprom
+python red.py --setup-demo
+python red.py --run
 ```
 
 Connect to https://localhost/
