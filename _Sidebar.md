@@ -1,12 +1,10 @@
 # **NAVIGATION**
-* [Disclaimer](https://github.com/certmichelin/Redscan/wiki/Disclaimer)
 * [Introduction](https://github.com/certmichelin/Redscan/wiki/Introduction)
   * [Context](https://github.com/certmichelin/Redscan/wiki/Introduction#Context)
   * [Inspiration](https://github.com/certmichelin/Redscan/wiki/Introduction#inspiration)
   * [Philosophy](https://github.com/certmichelin/Redscan/wiki/Introduction#Philosophy)
   * [Buisness Architecture](https://github.com/certmichelin/Redscan/wiki/Introduction#Logical-buisness-archiecture)
   * [Technical Architecture](https://github.com/certmichelin/Redscan/wiki/Introduction#technical-architecture)
-* [Quickstart](https://github.com/certmichelin/Redscan/wiki/Quickstart)
 * [Usage](https://github.com/certmichelin/Redscan/wiki/Usage)
   * [First-Use](https://github.com/certmichelin/Redscan/wiki/Usage#first-use)
     * [Best Practice for secrets and Credentials](https://github.com/certmichelin/Redscan/wiki/Usage#best-practice-for-secrets-and-credentials)
