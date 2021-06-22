@@ -1,3 +1,3 @@
-Please be aware that Redscan is provided for cyber-security intelligence, and vulnerabilities assertion. It has been created in for specific need with adequate legal authorizations. As this tool make active scan, you **HAVE TO** require an authorization if you are not targeting your own networks. That is the reason why there is a scope management functionality.
+Please be aware that Redscan is provided for cyber-security intelligence, and vulnerabilities assertion. It has been created for specific need with adequate legal authorizations. As this tool make active scan, you **MUST HAVE**  an authorization. 
 
-Redscan teams members, Michelin, and all affiliates and partners cannot be held responsible for any usage of Redscan. More information in the LICENCE.md
+Use it at your own responsibility we cannot be taken responsible for the usage you are doing with this tool. More information in the LICENCE.md
