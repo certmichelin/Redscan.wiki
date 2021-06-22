@@ -4,7 +4,7 @@ As Redscan project used Github Package registry, you need to login to github wit
 docker login https://ghcr.io -u USERNAME -p TOKEN
 ```
 
-Grab the Redscan repository, and run the python application red.py:
+Grab the Redscan repository and run the python application red.py:
 
 ```bash
 git clone github.com/certmichelin/Redscan.git
