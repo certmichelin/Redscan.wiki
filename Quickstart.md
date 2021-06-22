@@ -10,3 +10,5 @@ python3 red.py --init
 python3 red.py --setup-demo
 python3 red.py --run
 ```
+
+Connect to https://localhost/
