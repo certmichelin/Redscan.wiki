@@ -16,7 +16,7 @@ You can find useful resources about similar projects on the following links:
 - https://github.com/BountyMachine
 - https://www.hahwul.com/2020/09/23/amass-go-deep-in-the-sea-with-free-apis/
 
-# Philolosophy
+# Philosophy
 
 - **Scalability**: Redscan is scalable. That is to say that there is a Core orchestrating every independent worker avoiding bottleneck in process
 - **Modular**: Modularity is essential. Every Worker are independent and are communicating via message Queues
