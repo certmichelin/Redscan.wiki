@@ -1,16 +1,11 @@
-# Red-Usage
+# Usage
 
-## First-Use
+## Demo Usage
 
-**Prerequisite :** [deployment](#red-eployment)
+Once you Redscan is started. You can connect to https://localhost/ with `demo:demo`
 
-```bash
-python3 red.py --run
-```
+You will find the different services.
 
-This will run Docker-Compose to build every container. It can take a while accordingly to the number of workers you want to implement.
-
-When started, Redscan basic services are : 
 
 |Service Name|Service Role|Service Port|Exposed|Note|
 |--------------|---------------|-----------|-----|---|
