@@ -44,4 +44,3 @@
   * [ACTIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-List#active)
 * [TROUBLESHOOTING](https://github.com/certmichelin/Redscan/wiki/Troubleshooting)
 * [LICENSE](https://github.com/certmichelin/Redscan/wiki/License)
-* [One Page Anchored Doc](https://github.com/certmichelin/Redscan/wiki/One-Page-Doc)
