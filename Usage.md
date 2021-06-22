@@ -30,7 +30,7 @@ You will find different Dashboard:
 
 |Dashboard| Description|
 |----------|----------|
-|Brandsdashboard| Display main informations about Brand index|
+|Brands dashboard| Display main informations about Brand index|
 |MasterDomains dashboard|  Display main informations about Master Domain index|
 |Domain Dashboard| Display main informations about Domain index|
 |Service Dashboard| Display main informations about Services index|
