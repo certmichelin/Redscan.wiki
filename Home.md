@@ -30,7 +30,7 @@ Demo credentials are `demo:demo`.
 
 Go to Magellan to add a masterdomain to your scope or a brand.
 
-# **SUMMARY**
+# **DOCUMENTATION SUMMARY**
 * [Disclaimer](https://github.com/certmichelin/Redscan/wiki/Disclaimer)
 * [Quickstart](https://github.com/certmichelin/Redscan/wiki/Quickstart)
 * [Introduction](https://github.com/certmichelin/Redscan/wiki/Introduction)
