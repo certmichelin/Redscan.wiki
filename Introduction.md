@@ -1,10 +1,10 @@
 # Context
 
-Redscan is built in black box perspective (meaning to say from the attacker point of view) for discovering exposed assets of a company  asserting the most used informations and building a dynamic inventory from vertical and horizontal recon tools accordingly to a user managed scope. 
+Redscan is built in black box perspective (meaning to say from the attacker point of view) for discovering exposed assets of a company asserting the most used informations and building a dynamic inventory from vertical and horizontal recon tools accordingly to a user managed scope. 
 
-*Redscan* was conceived by the two main penetration testers of the Michelin Cert with the idea to automatize the recon phase and the vulnerability assertion as referred to the Bug Bounty Methodology. It was not built to be thought as a stand alone automated scan station. It needs human assertion to check what is in the scope, and also to cross check false positive as well as filtering for gathering data.
+*Redscan* was conceived with the idea to automate the recon phase and the vulnerability assertion as referred to the Bug Bounty Methodology. It was not built to be thought as a stand alone automated scan station. It needs human assertion to check what is in the scope, and also to cross check false positive as well as filtering for gathering data.
 
-# inspiration
+# Inspiration
 
 You can find useful resources about similar projects on the following links:
 
