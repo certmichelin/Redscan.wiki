@@ -2,14 +2,23 @@
 
 ## Demo Usage
 
-Once you Redscan is started. You can connect to https://localhost/ with `demo:demo`
+Once you Redscan is started. You can connect to https://localhost/ with `demo:demo`.
+
+Here are the services needed for a basic usage.
+
+* Magellan : Front End Asset Management
+* Kibana : Dashboarding the results
+
+
+Go to Magellan and start to add 
+
 
 You will find the different services.
 
 
 |Service Name|Service Role|Service Port|Exposed|Note|
 |--------------|---------------|-----------|-----|---|
-|**Keycloack**|Authentication manager|8080|Y|You need to create your realm|
+|**Keycloak**|Authentication manager|8080|Y|You need to create your realm|
 |**RabbitMQ Management**|Message Broker Mngt|15672|Y|Manage your message|
 |**RabbitMQ**|Message Broker|5672|N|Diffuse message|
 |**Magellan**|Front End Asset Management|8888|Y|--|
