@@ -42,6 +42,26 @@ You will find different Dashboard:
 
 ## Advanced Usage
 
+### Deployment
+
+#### Configuration
+  If you want to deploy it you **MUST NOT** use demo mode and not use default configuration.
+
+  Take example of the `demo/localhost.conf` to set your own secret and hostname information.
+
+  Put your certificate in `./conf/redscan-rproxy/certs`
+  then run redscan as follow
+
+```
+python3 red.py --init --init-variables-file='<YOUR_CONF_FILE>'
+```
+
+#### Keycloak account
+  In order to create user account for Redscan, go to keycloak administration with credentials provided in your conf file.
+
+#### Secrets
+  Some workers use API keys to have more findings. You can configure them in conf subdirectory. Example `conf/redscan-subfinder/app/config.yaml`
+
 ### Monitoring
 #### Log Dashboard
   Logs from worker execution are accessible in a Kibana Dashboard called `Log Dashboard`.
@@ -52,21 +72,3 @@ You will find different Dashboard:
 #### RabbitMQ
   If you want to check the queue usage you can go to rabbitMQ admin interaface from the homepage and connect with `guest:guest`
 
-### Deployment
-
-#### Configuration
-  If you want to deploy it you **MUST NOT** use demo mode and not use default configuration.
-
-  Take example of the `demo/localhost.conf` to set your own secret and hostname information.
-
-  Put your certificate in `./conf/redscan-rproxy/certs`
-  then run redscan as follow
-```
-python3 red.py --init --init-variables-file='<YOUR_CONF_FILE>'
-```
-
-#### Keycloak account
-  In order to create user account for Redscan, go to keycloak administration with credentials provided in your conf file.
-
-#### Secrets
-  Some worker use some API key to have more findings you can configure them in conf subdirectory. Example `conf/redscan-subfinder/app/config.yaml`
