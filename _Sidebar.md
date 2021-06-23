@@ -3,8 +3,6 @@
   * [Context](https://github.com/certmichelin/Redscan/wiki/Introduction#Context)
   * [Inspiration](https://github.com/certmichelin/Redscan/wiki/Introduction#inspiration)
   * [Philosophy](https://github.com/certmichelin/Redscan/wiki/Introduction#Philosophy)
-  * [Business Architecture](https://github.com/certmichelin/Redscan/wiki/Introduction#Logical-business-archiecture)
-  * [Technical Architecture](https://github.com/certmichelin/Redscan/wiki/Introduction#technical-architecture)
 * [Usage](https://github.com/certmichelin/Redscan/wiki/Usage)
   * [First-Use](https://github.com/certmichelin/Redscan/wiki/Usage#first-use)
     * [Best Practice for secrets and Credentials](https://github.com/certmichelin/Redscan/wiki/Usage#best-practice-for-secrets-and-credentials)
