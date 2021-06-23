@@ -24,4 +24,3 @@
   * [PASSIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-List#passive)
   * [ACTIVE](https://github.com/certmichelin/Redscan/wiki/Plugin-List#active)
 * [TROUBLESHOOTING](https://github.com/certmichelin/Redscan/wiki/Troubleshooting)
-* [LICENSE](https://github.com/certmichelin/Redscan/wiki/License)
