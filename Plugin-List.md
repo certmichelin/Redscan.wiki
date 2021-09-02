@@ -33,3 +33,4 @@
 |**Securitytxt**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|NATIVE|Look for the security.txt|
 |**SSLScan**|HTTP_SERVICE|ALERT&VULNERABILITY|UPSERT_HTTP_SERVICE|SSlScan|Check for ssl configuration|
 |**Certinfo**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|NATIVE|Retrieve X509 Certificate informations|
+|**Nuclei**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|Nuclei|Vulnerability scanner based on simple YAML based DSL.|
