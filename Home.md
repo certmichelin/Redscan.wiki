@@ -8,7 +8,7 @@ Use it at your own responsibility we cannot be taken responsible for the usage y
 Integrate Github Package.
 As Redscan project used Github Package registry, you need to login to github with docker in order to be able to pull the images.
 ```
-docker login https://docker.pkg.github.com
+docker login https://ghcr.io
 ```
 
 Grab the Redscan repository and run the python application red.py:
