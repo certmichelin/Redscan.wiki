@@ -6,40 +6,11 @@ To develop a plugin, it is mandatory for you to have:
 
 # Redscan-Archetype
 
-This is the base of every plugins. It refers to the maven archetype functionnality for building ready-for-use main code. A detailed README file is available at https://github.com/Deddobifu/Redscan-Archetype but here are summarized instructions:
+This is the base of every plugins. It refers to the maven archetype functionnality for building ready-for-use main code. A detailed README file is available at https://github.com/certmichelin/Redscan/tree/main/utils/Redscan-Archetype but here are summarized instructions:
 
-1. Update your *~/.m2/settings.xml* and add the following repository (the id must not be modified).
-```xml
-<activeProfiles>
-    <activeProfile>github</activeProfile>
-</activeProfiles>
-<profiles>
-    <profile>
-        <id>github</id>
-        <repositories>
-            <repository>
-                <id>redscan-archetype-repo</id>
-                <name>Redscan Archetype</name>
-                <url>https://maven.pkg.github.com/myorganisation/Redscan-Archetype</url>
-            </repository>
-        </repositories>
-    </profile>
-</profiles>
-```
-2. Add the credentials, still in your *~/.m2/settings.xml*.
-```xml
-<servers>
-    ... Other configurations ...
-    <server>
-        <id>redscan-archetype-repo</id>
-        <username>USERNAME</username>
-        <password>TOKEN</password>
-    </server>
-</servers>
-```
-3. Generate the empty project using the following command, replacing "appname" by the name of your plugin and the XXX by the version of Redscan-Utils you want to use:
+1. Generate the empty project using the following command, replacing "appname" by the name of your plugin and the XXX by the version of Redscan-Utils you want to use:
 ```bash
-mvn archetype:generate -DarchetypeGroupId="com.myorganisation.mygroup.redscan" -DarchetypeArtifactId="redscan-archetype" -DarchetypeVersion="2.0.1" -DgroupId="com.myorganisation.cert.redscan" -DartifactId="redscan-appname" -Dversion="2.0.1 -Dredscan-util-version="XXX"" -DinteractiveMode=false
+mvn archetype:generate -DarchetypeGroupId="red.deddobifu" -DarchetypeArtifactId="redscan-archetype" -DarchetypeVersion="7.0.0" -DgroupId="com.myorganisation.cert.redscan" -DartifactId="redscan-appname" -Dversion="7.0.0" -Dredscan-util-version="7.0.0" -DinteractiveMode=false
 ```
 
 It will generate the basic structure of the new worker:
