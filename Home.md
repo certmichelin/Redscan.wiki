@@ -1,31 +1,22 @@
-# **DISCLAIMER**
+# Disclaimer
 Please be aware that Redscan is provided for cyber-security intelligence, and vulnerabilities assertion. It has been created for specific need with adequate legal authorizations. As this tool make active scan, you **MUST HAVE**  an authorization. 
 
-Use it at your own responsibility we cannot be taken responsible for the usage you are doing with this tool. More information in the LICENCE.md
+Use it at your own responsibility. We cannot be taken responsible for the usage you are doing of this tool. More informations in the *LICENCE.md*.
 
-# **QUICK START**
+# Quick start
 
-Integrate Github Package.
-As Redscan project used Github Package registry, you need to login to github with docker in order to be able to pull the images.
-```
-docker login https://ghcr.io
-```
-
-Grab the Redscan repository and run the python application red.py:
+Grab the Redscan repository and run the python application *red.py*:
 
 ```bash
-git clone github.com/certmichelin/Redscan.git
-
-cd Redscan/
+git clone https://github.com/Deddobifu/Redscan.git
+cd Redscan
 
 #Not secure. Only use this for demo
-python red.py --install-dockprom
-python red.py --setup-demo
-python red.py --run
+python3 red.py --install-dockprom
+python3 red.py --setup-demo
+python3 red.py --demo
 ```
 
-Connect to https://localhost/
+Via the browser of your choice, connect to https://localhost/ to access all of Redscan's services. You can now use `demo/demo` for playing with Redscan and `administrator/redscan` for Mantis BT.
 
-Demo credentials are `demo:demo`.
-
-Go to Magellan to add a masterdomain to your scope or a brand.
+To start a scan, you can go to Magellan to add a masterdomain or a brand to your scope.
