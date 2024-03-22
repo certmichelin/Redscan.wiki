@@ -1,6 +1,6 @@
 ## Developpers
 
-If you are using Redscan and developing new plugins (or interact with the source code ) we suggest you to create another docker-compose.yml file registering only services needed for developments needs (you can find the **CRITICAL-FUNCTION-BASIC** services tab up in this document in [Red-Eployment section](#red-eployment) ).
+If you are using Redscan and developing new plugins (or interact with the source code ) we suggest you to create another docker-compose.yml file registering only services needed for developments needs.
 
 Some workers are in charge of creating new index:
 
