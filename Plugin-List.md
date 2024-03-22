@@ -1,36 +1,41 @@
-# Available Plugins
+Here is a summarised view of the interactions between each plugins:
+![redscan_flow vpd](https://github.com/certmichelin/Redscan/assets/1435052/b71c9522-6296-4f5d-a6f0-423fa3131e68)
 
-## PASSIVE
+For more details about each plugin, you can refer to the next sections.
 
-|**SERVICE NAME**|**RABBITMQ_IN**|**RABBITMQ_OUT**|**OPERATION_INDEX**|**tool**|**Description**|
+# Passive recon
+
+|**Service name**|**IN (RabbitMQ)**|**OUT (RabbitMQ)**|**Operation index**|**Tool**|**Description**|
 |------|-----|------|------|------|------|
 |**Alert**|ALERT|NONE|NONE|NATIVE|Send alert to channels|
 |**Amass**|MASTERDOMAINS|DOMAINS|CREATE_DOMAINS|Amass|Discover subdomains|
 |**Backup**|NONE|NONE|ROLLBACK|NATIVE|CRON Backup datalake|
-|**Cache**|NONE|NONE|None|NATIVE|manage the cache of all scanners|
+|**Cache**|NONE|NONE|None|NATIVE|Manage the cache of all plugins|
 |**CloudEnum**|MASTERDOMAINS|ALERT&VULNERABILITY|UPSERT_MASTERDOMAINS|Cloud_Enum|Discover open buckets|
 |**Cname**|MASTERDOMAINS|NONE|UPSERT_MASTERDOMAINS|Dig|Gather CNAME record from DNS|
-|**Subjack**|MASTERDOMAINS|ALERT&VULNERABILITY|UPSTER_MASTERDOMAINS|subjack|Find domain takeovers|
-|**ExploreTld**|BRANDS|MASTERDOMAINS|CREATE_MASTERDOMAINS|NATIVE|With Mozilla TLD, find master_domains|
+|**Subjack**|MASTERDOMAINS|ALERT&VULNERABILITY|UPSERT_MASTERDOMAINS|subjack|Find domain takeovers|
+|**ExploreTld**|BRANDS|MASTERDOMAINS|CREATE_MASTERDOMAINS|NATIVE|With Mozilla TLD, find masterdomains|
 |**Firebase**|BRANDS|NONE|UPSERT_BRANDS|NATIVE|Check if open firebase exist|
 |**GitGrabber**|DOMAINS|ALERT|CREATE_VULNERABILITY|gitgrabber|Check for secrets leaks|
-|**IP**|DOMAINS|NONE|UPSERT_DOMAINS|NATIVE|Find IP on an url|
-|**ReverseWhois**|MASTERDOMAINS|DOMAINS|CREATE_DOMAINS|Amass|Search for new masterdomains via amass|
-|**S3Scanner**|DOMAINS|NONE|UPSERT_DOMAINS|S3Scanner|Search for open S3 Buckets|
-|**Shodan**|DOMAINS|SERVICES|CREATE_SERVICE|ShodanAPI|Get domain info with Shodan|
-|**Slack**|DOMAINS|ALERT|UPSERT_DOMAINS|NATIVE|Seach for open slack|
-|**Subfinder**|MASTER_DOMAINS|DOMAINS|CREATE_DOMAINS|Subfinder|Subdomains enumeration|
-|**Urlcrazy**|MASTER_DOMAINS|VULNERABILITY|CREATE_VULN|UrlCrazy|Detect Cyber squatting|
+|**IP**|DOMAINS|NONE|UPSERT_DOMAINS|NATIVE|Find IP on an URL|
+|**ReverseWhois**|MASTERDOMAINS|DOMAINS|CREATE_DOMAINS|Amass|Search for new masterdomains via Amass|
+|**S3Scanner**|DOMAINS|NONE|UPSERT_DOMAINS|S3Scanner|Search for open S3 buckets|
+|**Shodan**|DOMAINS|SERVICES|CREATE_SERVICE|ShodanAPI|Get domain info|
+|**Slack**|DOMAINS|ALERT|UPSERT_DOMAINS|NATIVE|Search for open slack|
+|**Subfinder**|MASTERDOMAINS|DOMAINS|CREATE_DOMAINS|Subfinder|Subdomains enumeration|
+|**Urlcrazy**|MASTERDOMAINS|VULNERABILITY|CREATE_VULN|UrlCrazy|Detect cyber squatting|
 
-## ACTIVE
+<br/>
 
-|**SERVICE NAME**|**RABBITMQ_IN**|**RABBITMQ_OUT**|**UPSERTED_INDEX**|**tool**|**Description**|
+# Active scan
+
+|**Service name**|**IN (RabbitMQ)**|**OUT (RabbitMQ)**|**Operation index**|**Tool**|**Description**|
 |------|-----|------|------|------|------|
-|**MassScan**|DOMAINS|SERVICE|CREATE_SERVICE|MassScan|Realize port scan using masscan|
+|**MassScan**|DOMAINS|SERVICE|CREATE_SERVICE|MassScan|Realize port scan|
 |**NmapService**|SERVICES|EXTENDED|CREATE_X|Nmap|Determine nature of exposed services|
-|**Puppeteer**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|Puppeteer|Screenshot of webpage|
-|**Redirect**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|NATIVE|List JS and header redirection|
+|**Puppeteer**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|Puppeteer|Screenshot of webpages|
+|**Redirect**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|NATIVE|List JS and header redirections|
 |**Securitytxt**|HTTP_SERVICES|NONE|UPSERT_HTTP_SERVICE|NATIVE|Look for the security.txt|
-|**SSLScan**|HTTP_SERVICE|ALERT&VULNERABILITY|UPSERT_HTTP_SERVICE|SSlScan|Check for ssl configuration|
-|**Certinfo**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|NATIVE|Retrieve X509 Certificate informations|
-|**Nuclei**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|Nuclei|Vulnerability scanner based on simple YAML based DSL.|
+|**SSLScan**|HTTP_SERVICE|ALERT&VULNERABILITY|UPSERT_HTTP_SERVICE|SSlScan|Check for SSL configuration|
+|**Certinfo**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|NATIVE|Retrieve X509 certificate informations|
+|**Nuclei**|HTTP_SERVICE|ALERT|UPSERT_HTTP_SERVICE|Nuclei|Vulnerability scanner based on simple YAML based DSL|
