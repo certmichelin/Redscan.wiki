@@ -13,27 +13,16 @@ Some workers are in charge of creating new index:
 
 ### Minimum build  interactions with RabbitMQ
 
-If you are not starting every needed service,  you can still pass JSON message via RabbitMQ Management on : https://redscan/RabbitMQ to simulate a message in the channels.
-
-A tremendous example below:
-
-```RabbitMQ Example message
-{
-  google
-}
-```
-
-If you send this body in the BRANDS_QUEUE, associated workers will still consume this message and do their task.
-
-A more explicit example in the HTTP_SERVICE_QUEUE (A sub-service of the SERVICE entity, such as FTP,SSH,):
-
+If you are not starting every service, you can still pass JSON message via RabbitMQ Management to simulate a message in the channels. In order to do that, you can navigate to "Queues and Streams" and then click on the queue you want to send an input message to. Then, in *Publish message > Payload* you can enter a JSON message such as:
 ```JSON
 {
   "domain":"example.com",
-  "ip":  "666.666.666.666",
+  "ip":  "1.1.1.1",
   "port":"443",
   "protocol":"https"
 }
 ```
 
-Will trigger every workers with this data and treats it as a JSON parsed Object (REST way).
+If you send the example payload in a queue linked to the FANOUT_HTTPSERVICES exchange, it will trigger every workers that can use this data.
+
+For more detailed informations, you can consult the [Plugin Creation](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation) section.
