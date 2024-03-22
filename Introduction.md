@@ -37,6 +37,6 @@ You can find useful resources about similar projects on the following links:
 
 To better understand the structure of Redscan, here is a diagram showing the interactions between the various components:
 
-<img src="images/redscan-archi-public.png">
+![redscan-archi-public](https://github.com/certmichelin/Redscan/assets/1435052/f0ba2d66-9631-4723-8173-642d2e7951ae)
 
 > The division between front-end components and workers in the diagram is only used to better the understanding of the inherent structure of the tool.
