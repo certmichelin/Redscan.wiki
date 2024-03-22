@@ -1,24 +1,15 @@
-# RED-o-Plugin
+To develop a plugin, it is mandatory for you to have:
+- Your own repository for your organisation at URL like https://github.com/myorganisation/.
+- Packaged Redscan-Utils at URL like https://maven.pkg.github.com/myorganisation/Redscan-Utils.
+- Packaged Redscan-Archetype at URL like https://maven.pkg.github.com/myorganisation/Redscan-Archetype.
+- An SSH key authentication configured on your Github for ease of use.
 
-At this stage we expect that you have:
+# Redscan-Archetype
 
-- Your own repository for your organisation at url: https://github.com/myorganisation/
-- Packaged Redscan-Utils at url: https://maven.pkg.github.com/myorganisation/Redscan-Utils
-- Packaged Redscan-Archetype at url: https://maven.pkg.github.com/myorganisation/Redscan-Arcehtype
-- SSH keyt authentication to github for ease of use
+This is the base of every plugins. It refers to the maven archetype functionnality for building ready-for-use main code. A detailed README file is available at https://github.com/Deddobifu/Redscan-Archetype but here are summarized instructions:
 
-## Redscan-Archetype
-
-This is the base of every plugins and refer to the maven archetype functionnality for building ready-for-use main code.
-Below the associated README : 
-
-```md
-How to use it
-
-First, you need to update your ~/.m2/settings.xml and add the following repository, the id must not be modified.
-
-Example to add the repository with a profile
-
+1. Update your *~/.m2/settings.xml* and add the following repository (the id must not be modified).
+```xml
 <activeProfiles>
     <activeProfile>github</activeProfile>
 </activeProfiles>
@@ -34,9 +25,9 @@ Example to add the repository with a profile
         </repositories>
     </profile>
 </profiles>
-
-Add the credential in server.
-
+```
+2. Add the credentials, still in your *~/.m2/settings.xml*.
+```xml
 <servers>
     ... Other configurations ...
     <server>
@@ -45,39 +36,40 @@ Add the credential in server.
         <password>TOKEN</password>
     </server>
 </servers>
-
-Now you can generate the empty project using the following command, replacing appname by the name of you plugin and the XXX by the version of utils you wan tot use: 
-
+```
+3. Generate the empty project using the following command, replacing "appname" by the name of your plugin and the XXX by the version of Redscan-Utils you want to use:
+```bash
 mvn archetype:generate -DarchetypeGroupId="com.myorganisation.mygroup.redscan" -DarchetypeArtifactId="redscan-archetype" -DarchetypeVersion="2.0.1" -DgroupId="com.myorganisation.cert.redscan" -DartifactId="redscan-appname" -Dversion="2.0.1 -Dredscan-util-version="XXX"" -DinteractiveMode=false
 ```
 
-It will generate the basic structure of the new workers which can interact with the compose:
+It will generate the basic structure of the new worker:
+- A mvn project with inside:
+  - A *pom.xml* that will retrieve and manage Redscan and your dev-needs dependencies.
+  - A default package containing:
+    - An *application.properties* file with ElasticSearch and RabbitMQ default host address.
+    - A [*log4j2-spring.xml*](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation#log4j2-file-customization) which contains logger configuration for the plugin.
+  - Some default source code and the associated test package:
+    - A *CacheManager* class used to implement cache storage in your plugin.
+    - A *DatalakeConfig* class to:
+      - Interact with the datalake.
+      - Manage Datalake exceptions.
+    - A RabbitMQ default template that needs [customization](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation#rabbitmq-template-customization).
+    - A *ScanApplication* default class implementing basic function that also needs [customization](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation#scan-application-source-code-customization).
+  - A *Dockerfile* which will trigger OS commands or scripts and copy *.jar* and *log4j2* files at the root of the container.
+- A hidden *target/* directory used to build *.jar*.
+- Preferably a *.gitignore*.
+- A hidden *.github/workflows/* if you are using Github CI/CD.
+- A Checkstyle for Maven for code clearance.
+- A *README.md* file describing the plugin.
 
-- A mvn project:
-  - pom.xml will retrieve and manage Redscan and you dev-needs dependencies
-  - A default package containning:
-    - application.properties with elastiv and rabbitmq default host
-    - log4j2-spring.xml wich contains logger configuration for the plugins
-  - Default Source Code / and the associated test package:
-    - CacheManager Class for implementing cache storage in your plugin
-    - DatalakeConfig class for:
-      - Interacting with the datalake
-      - Manage Datalake exception
-    - RabbitMQ Default Template that need customization (1)
-    - ScanApplication default Class  implementing basic function(2)
-  - A Dockerfile wich will trigger OS, command or scripts, and copy jar and log4j2 at the root of the container
-- A hidden target/ directory used to build jar
-- preferably a .gitignore
-- A hidden .github/workflows/ if you are using github CI/CD
-- A Checkstyle for Maven for code clearance
-- A README.md file describing plugins
 
-### Basic Configuration
+## Basic configuration
 
-#### Log4j2
+### Log4j2 file customization
 
-Archetype will generate a basic logger configuration file named log4j2-spring.xml wich will be copy. You must make some change in this file replacing "appname" by the name of your plugins:
+Archetype will generate a basic logger configuration file named *log4j2-spring.xml*. You must make some changes in this file, like replacing "appname" by the name of your plugin. 
 
+Below is the default content of *log4j2-spring.xml*:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration>
@@ -109,255 +101,185 @@ Archetype will generate a basic logger configuration file named log4j2-spring.xm
     </Loggers>
 
 </Configuration>
-
 ```
 
-#### RabbitMQ Template Customization
+### RabbitMQ template customization
 
-RabbitMQ are described below in this document. Here we will be only configure java class
+The template customization consists in configuring the *RabbitMqConfig* Java class to allow the plugin's communication with other workers.
 
+The following line will be used to register the plugin into RabbitMQ. You have to replace terms between '*' symbols to reflect your structure:
 ```java
 public static final String QUEUE_*QUEUENAME* = *"com.organisation.suborganisation.pluginname.queue"*;
 ```
 
-Replace accordingly marked terms. This will be used for registering the plugin into RabbitMQ
-
-Ex: If you make a plugin that will request shodan about a website:
-
+For example, if you create a plugin that will request shodan data about a website, you can customize the line as such:
 ```java
 public static final String QUEUE_MASTER_DOMAINS = "com.myorganisation.suborganisation.shodan.master_domains";
 ```
 
-Then you need to make modification below with following function replacing "X" with your exchange name. Refer to below documentation for full understanding of RabbitMQ and AMPQ Protocol.
-
+You also need to modify the *fanoutBindings* method in order to allow the plugin to subscribe to the specified exchange channel. You should replace "QUEUE_X" with your custom queue name defined above, as well as change the "X" class to the Redscan-Utils model the plugin will communicate about:
 ```java
  @Bean
   public Declarables fanoutBindings() {
-    Queue queue = new Queue(QUEUE_X, false);
-    FanoutExchange fanoutExchange = new FanoutExchange(FANOUT_X_EXCHANGE_NAME, false, false);
+    Queue queue = new Queue(QUEUE_X, true);
+    FanoutExchange fanoutExchange = new FanoutExchange((new X()).getFanoutExchangeName(), true, false);
     return new Declarables(queue, fanoutExchange, BindingBuilder.bind(queue).to(fanoutExchange));
   }
 ```
 
-Ex: From the same exemple
+For example, for the shodan plugin presented before:
 ```java
  @Bean
   public Declarables fanoutBindings() {
-    Queue queue = new Queue(QUEUE_MASTER_DOMAINS, false);
-    FanoutExchange fanoutExchange = new FanoutExchange(FANOUT_MASTER_DOMAINS_EXCHANGE_NAME, false, false);
+    Queue queue = new Queue(QUEUE_MASTER_DOMAINS, true);
+    FanoutExchange fanoutExchange = new FanoutExchange((new MasterDomain()).getFanoutExchangeName(), true, false);
     return new Declarables(queue, fanoutExchange, BindingBuilder.bind(queue).to(fanoutExchange));
   }
 ```
 
-This code allow the plugin to subscribe to the specified Exchange channel.
+### ScanApplication source code customization
 
+First of all, it is strongly advised to refactor the ScanApplication plugin name for a more specialized name, as the logger will be binded to the name of your application.
 
-#### ScanApplication source Code
-
-You should first refactor ScanApplication plugin name for a more specialized name as logger will be bind to the name of your application.
-
-This first declaration should be the datalakeconfig wich one you can interact.
-
+This first declared attribute should be the *DatalakeConfig*, with which you can interact:
 ```java
 @Autowired
 private DatalakeConfig datalakeConfig; 
 ```
 
-If your plugin has the goal to feed other plugins (in our previous exemple, our plugin will subscribe to MASTER_DOMAINS and feed datalake with DOMAINS), you HAVE TO insert the following lines : 
-
+If your plugin has the goal to feed other plugins with data, you **HAVE TO** insert the following line to send out messages: 
 ```java
  private final RabbitTemplate rabbitTemplate;
 ```
 
-This will allow plugins to send out messages.
-
-Accordingly if you have or not include rabbitTemplate you have to update the constructor :
-
+You should also, only if the *RabbitTemplate* is added, include it in the constructor:
 ```java
-  public SubfinderScanApplication(RabbitTemplate rabbitTemplate) {
-    this.rabbitTemplate = rabbitTemplate; // remove it and the argument if you do not send RAbbitMQ message
+  public ScanApplication(RabbitTemplate rabbitTemplate) {
+    this.rabbitTemplate = rabbitTemplate;
   }
 ```
 
-At last but not least, there is the main function which is responsible for managing messages from the associated queue. Always from the previous exemple :  
-
+Finally, you should add your [previously configured queue](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation#rabbitmq-template-customization) to the *receiveDomainMessage* method, which is responsible for managing messages in the associated queue:
 ```java
-@RabbitListener(queues = {RabbitMqConfig.QUEUE_MASTERDOMAINS})
-  public void receiveDomainMessage(String masterDomain) {
-  }
-```
-
-Another exemple with http_service message : 
-
-```java
-@RabbitListener(queues = {RabbitMqConfig.QUEUE_HTTP_SERVICES})
+@RabbitListener(queues = {RabbitMqConfig.QUEUE_X})
   public void receiveDomainMessage(String message) {
-    HttpService httpServiceMessage = new HttpService(message); // Service Message is JSONified
+    X xMessage = new X(message);
+  }
 ```
 
-Basic Configuration are nearly done. Next we will see how interacting with rabbitMQ
+<br/>
 
-### RabbitMQ
+# Interaction with Redscan-Utils
 
-RabbitMQ use AMQP Protocol for messaging between system. Below a basic understanding with some hellow orld examples: 
+## OsCommandExecutor class
 
-![image](./Resources/amqprouting.png).
-
-In this exemple our plugin is the message consumer waiting for a message in Queue. This message will be acknowledged by the consumer and digest (treatment will be done with). In addition a consumer can alternatively be a Message Publisher.
-Nonetheless, in this exemple we can see that the exhange system (the method selected for diffusing message) is call a direct exchange.
-
-Redscan use the FANOUT exchange method wich will send each message to each queues that were suscribers to this fanout exchange. The update in rabbitMQConfig.java wich require to change accordingly with Fanout you will suscribe is the example.
-
-below you can fin how the FANOUT Exchange method work:
-
-![image](./Resources/exchange-fanout.png)
-
-For more information about RabbitMQ, please refer to the official documentation : https://www.rabbitmq.com/tutorials.
-
-In Redscan , the next thing is to cast (ony if needed) to message you receive to the associated Objects. at the time of writting every message from BRANDS, MASTER_DOMAINS, DOMAINS are primitive String.
-SERVICES and X_SERVICES are associated java class that you need to instanciate:
-
-```java
-@RabbitListener(queues = {RabbitMqConfig.QUEUE_HTTP_SERVICES})
-  public void receiveMessage(String message) {
-    HttpService service = new HttpService(message);
-    LogManager.getLogger(AppnameApplication.class).info(String.format("Domain name is %s", service.getDomain()));
-    LogManager.getLogger(AppnameApplication.class).info(String.format("protocol and port are %s:%s", service.getProtocol(),service.GetPort())));
-```
-
-In the previous exemple you can also see how the logger is meant to be used.
-
-## Interact with Utils
-
-### OsCommandExecutor Class
-
-Used for instanciate command on the OS container such as running script, use native command, CURLing...
-
-First you need to create a defaut OsCommandExecutor Object:
-
+This class can be used to execute a command on the container's OS, such as running a script, using some native command, CURLing, and so on. To use this class, you need to create a defaut *OsCommandExecutor* object:
 ```java
  OsCommandExecutor osCommandExecutor = new OsCommandExecutor();
 ```
 
-The you can either run the command as a String  or specify the execution directoru additionnaly:
-
+Then, you can run the command as a string and specify, if necessary, the execution directory:
 ```java
 osCommandExecutor.execute(String Command);
 osCommandExecutor.execute(String Command, File ExecutionDir);
 ```
 
-### StreamGobbler class
+## StreamGobbler class
 
-StreamGobbler is responsible for capturing standard output and error output associated with osCommandExecutor.
-osCommandExecutor return is a streamGobbler object containing array of String (each iteration match one console line) for each channel Standard and Error.
-This object contains in addition a method for returning the exit status of the command.
+The *StreamGobbler* class is responsible for capturing standard and error output associated with *OsCommandExecutor*. Indeed, the *OsCommandExecutor* class returns a *StreamGobbler* object, containing an array of strings with each element matching a single console line. In addition, this object contains a method for returning the exit status of the command executed inside the *OsCommandExecutor* class.
 
-The following exemple will instanciate the ping command and illustarte how to use the streamGobbler : 
+The following example will execute the ping command and illustrate how to use the *StreamGobbler* object: 
 
 ```java
 OsCommandExecutor osCommandExecutor = new OsCommandExecutor();
 StreamGobbler streamGobbler = osCommandExecutor.execute("ping 8.8.8.8");
 if (streamGobbler !=  null) {
   LogManager.getLogger(AppnameScanApplication.class).info(String.format("Appname terminated with status : %d", streamGobbler.getExitStatus()));
-  if (streamGobbler.getErrorOutputs() != null && streamGobbler.getErrorOutputs().lenght != 0){
-    for (Object o: streamgobbler.getErrorOutputs()){
-      LogManager.getLogger(AppnameScanApplication.class).error(String.format("Appname encoountered errors : %s", O.toString()));
+  if (streamGobbler.getErrorOutputs() != null && streamGobbler.getErrorOutputs().length != 0){
+    for (Object o: streamGobbler.getErrorOutputs()){
+      LogManager.getLogger(AppnameScanApplication.class).error(String.format("Appname encountered errors : %s", O.toString()));
     }
-  if (streamGobbler.getStandardOutputs() != null && streamGobbler.getStandardOutputs().lenght != 0){
-    for (Object o: streamgobbler.getStandardOutputs()){
+  if (streamGobbler.getStandardOutputs() != null && streamGobbler.getStandardOutputs().length != 0){
+    for (Object o: streamGobbler.getStandardOutputs()){
       LogManager.getLogger(AppnameScanApplication.class).info(String.format("Appname result : %s", O.toString()));
     }
   }
 }
 ```
 
-> You could be in use to bypass some console character.
-> For this use the following line in the for loop:
-> 
-> ```java
-> String result = ((String) o.replaceAll("\u001B\\[[;\\d]*m", ""));
-> ```
-
-
-## Interact with the datalake
-
-No matter what your plugin does, it will surely interact with the datalake.
-
-The datalake contains 2 main class:
-
-- The datalake class
-- The datalake exception class
-
-If you interact with the datalake you have to try-catch the exception.
-
-The datalake class is merely a shortcut to manage elastic data, so every operation you can perform is type of :
-
+If needed, it is also possible to bypass the display of some console characters with the following line that can be added in the "for" loop that logs messages:
 ```java
+String result = ((String) o.replaceAll("\u001B\\[[;\\d]*m", ""));
+```
 
+<br/>
+
+# Interaction with the datalake
+
+## DatalakeConfig class
+
+The *DatalakeConfig* class is merely a shortcut to manage ElasticSearch data, so here are some examples of operations you can do with this class:
+```java
 @Autowired
 DatalakeConfig datalakeConfig;
 
-datalakeConfig.[method][index]
 datalakeConfig.getDomain(String Domain);
 datalakeConfig.createService(String domain, String port, String parent);
 datalakeConfig.deleteMasterDomain(String masterdomain);
 
-// Exception with the Upsert Method that will be updating an already existent index
-// Every index has its own method for usperting as data content will differ
+// Exception with the Upsert Method that will be updating an already existent index.
+// Every index has its own method for usperting as data content will differ.
 JSONObject content = new JSONObject();
 datalakeConfig.upsertBrandField(String brand, "Appname", content);
 datalakeConfig.upsertMasterDomainField(String masterdomain, "Appname", content);
 datalakeConfig.upsertHttpServiceField(String domain, String port, "Appname", content);
 ```
 
-> ***Parent***: Elasticsearch will work with normalized data, meaning that there is no relation
-> between separate entity. For keeping a trace between child and parent index, some child index  
-> may refer to this parent by this field.
+> ***Parent argument***: Elasticsearch will work with normalized data, meaning that there is no relation between separate entities. To keep a trace of child and parent index, some child index may refer to its parent by this field.
 
-Datalake will generally take Object for upserting, before casting it to JSON, so you can passed anything related to JSON (even String of course).
+The datalake will generally take any general object for the upserting operation, before casting it to a JSON string. It means that you can pass anything related to a JSON, even a string of course.
 
-About managing the exception : 
 
+## DatalakeStorageException
+
+If you interact with the datalake in any way in your code, you will have to try-catch the potential exceptions triggered. To manage a *DatalakeStorageException*, you can do as such:
 ```java
-
 @Autowired
 DatalakeConfig datalakeConfig;
 
 try {
-  //interact with datalakeConfig here
+  //interact with DatalakeConfig here
 
-} catch (DatalakeConfigStorageException err) {
+} catch (DatalakeStorageException err) {
   LogManager.getLogger(AppnameScanApplication.class).error(String.format("Appname encountered error with datalake : %s", err.toString()));
 }
-
 ```
 
-## Interact with Environment
+<br/>
 
-A container environment depends on :
+# Interaction with the environment
 
-- The dockerfile you have created
-- The java application at the root directory of the container : /
-- A mounted directory for log located at /logs
-- A mounted directory for configuring apps
-- Inherited environment variable/config from the Docker-Compose:
-  - environment variables templates located in the Redscan-Compose/data/environments/
-  - Container mounted directories, config file, etc... are managed by docker-compose
+If you are not using CI/CD, you need to create an adequate environment file in *./data/environments* for your plugin. A container environment depends on :
+- The dockerfile you have created.
+- The java application at the root directory of the container.
+- A mounted directory for logs located at */logs*.
+- A mounted directory for configuring apps.
+- Inherited environment variables and/or configurations from the *docker-compose*:
+  - Environment variables templates located in the *./data/environments/*.
+  - Mounted directories, config files, ... that are managed by *docker-compose*.
+
+If you have to develop a plugin that uses a configuration file, you should mount it through the *docker-compose* file using a path to your custom configuration. In some case, you must have a way to interact with the system before receiving a RabbitMQ message : to achieve this, we recommend you build a separate configuration class file in your Maven project with the @Beans annotation.
 
 
-In case you are not using CI/CD, you need to create an adequate environment file in Redscan-Compose/data/envrionments for your plugin.
+<br/>
 
-## Interact with configuration file
-
-If you have to develop a plugin that use configuration file, you should mount through the docker-compose file a path to your configuration file.
-But in some case, you must have a way to interact with the system before receiving a RabbitMQ Message. To achieve this we recommend you to build a separate config class file in your maven project with @Beans annotation.
+# Essential configuration files
 
 ## DockerFile
 
-Docker-Compose will orchestrate container(see [Integration with Core](#integration-with-core) below) based on their Dockerfile.
+Docker-Compose will orchestrate containers based on their respective Dockerfile (cf. [Integration with Core](#integration-with-core)).
 
-A minimal Redscan Worker Dockerfile looks like this : 
-
+A minimal Redscan worker Dockerfile should look like this:
 ```Dockerfile
 # A Debian-Kali with jvm! What else?
 FROM openjdk:8-jre
@@ -374,10 +296,7 @@ COPY ${LOG4J2_FILE} /conf/log4j2.xml
 CMD ["java", "-Dlogging.config=/conf/log4j2.xml","-jar","/app.jar"]
 ```
 
-From now you can customize your OS anything you like.
-
-A more exahustive exemple with Official SSLScan Plugin Dockerfile:
-
+You can then add anything you like to this file to customize the container's OS. A more complete example is the official SSLScan plugin Dockerfile:
 ```Dockerfile
 FROM openjdk:8-jre
 
@@ -409,10 +328,10 @@ COPY ${LOG4J2_FILE} /conf/log4j2.xml
 CMD ["java", "-Dlogging.config=/conf/log4j2.xml","-jar","/app.jar"]
 ```
 
+
 ## Pom.xml
 
-As every Maven project, the pom.xml light the way. Here's the default redscan plugin pom.xml :
-
+As in every Maven project, the *pom.xml* file lights the way. Here's the default content of this file for any Redscan plugin:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -430,7 +349,7 @@ As every Maven project, the pom.xml light the way. Here's the default redscan pl
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     
         <!-- Define dependencies versions -->
-        <redscan-utils.version>2.0.7</redscan-utils.version>
+        <redscan-utils.version>6.0.0</redscan-utils.version>
         <jdom2.version>2.0.6</jdom2.version>
         <json-simple.version>1.1.1</json-simple.version>
         <log4j-layout-template-json.version>2.14.0</log4j-layout-template-json.version>
@@ -444,7 +363,7 @@ As every Maven project, the pom.xml light the way. Here's the default redscan pl
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.4.1</version>
+        <version>2.5.15</version>
     </parent>
          
     <!-- Manage repository for REDSCAN UTILS -->
@@ -530,21 +449,20 @@ As every Maven project, the pom.xml light the way. Here's the default redscan pl
         </plugins>
     </build>    
 </project>
-
 ```
 
-## Integration with Core
+<br/>
 
-For integration in the docker-compose.yml file :
+# Integration with core
 
-- 1) You muste have build your source code
-- 2) Build a working Image with a Dockerfile
-- 3) You now need to update the docker-compose.yml file accordingly:
+To integrate the newly developed plugin inside Redscan's structure, you will have to adapt the *docker-compose* file. For this integration, you must:
 
+1. Build your source code.
+2. Build a working image with a [custom DockerFile](https://github.com/Deddobifu/Redscan/wiki/Plugin-Creation#dockerfile).
+3. Update the *docker-compose.yml* file accordingly:
 ```yml
  redscan-appname:
-    image: where your image is located
-    # if you are using CI/CD : docker.pkg.github.com/myorganisation/redscan-appname/redscan-appname:versiontag
+    image: path/of/image # if you are using CI/CD : docker.pkg.github.com/myorganisation/redscan-appname/redscan-appname:versiontag
     env_file:
       - data/environments/red.env # mandatory
     volumes:
@@ -557,5 +475,5 @@ For integration in the docker-compose.yml file :
         elasticsearch:
           condition: service_healthy # mandatory
 ```
-- 5) Configure Redscan-Compose/conf/redscan-appname folder
-- 6) Start the app with ```python3 red.py --run``` or ```docker-compose -f docker-compose.yml up```
+5. Configure *./conf/redscan-appname* folder.
+6. Start the app with ```python3 red.py --run``` or ```docker-compose -f docker-compose.yml up```.
