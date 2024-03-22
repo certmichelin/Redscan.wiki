@@ -1,8 +1,10 @@
 # Context
 
-Redscan is built in black box perspective (meaning to say from the attacker point of view) for discovering exposed assets of a company asserting the most used informations and building a dynamic inventory from vertical and horizontal recon tools accordingly to a user managed scope. 
+Redscan is built with a black-box perspective in mind, meaning to say from the attacker point of view. This tool is made for discovering exposed assets of a company, asserting the most used informations as well as building a dynamic inventory from vertical and horizontal recon tools, accordingly to a user managed scope.
 
-*Redscan* was conceived with the idea to automate the recon phase and the vulnerability assertion as referred to the Bug Bounty Methodology. It was not built to be thought as a stand alone automated scan station. It needs human assertion to check what is in the scope, and also to cross check false positive as well as filtering for gathering data.
+Redscan was conceived with the idea to automate the recon phase and the vulnerability assertion, as referred to the Bug Bounty Methodology. It was not built to be thought as a standalone automated scan station. It needs human assertion to check what is in the scope, to cross check false positives and also to filter gathered data.
+
+<br/>
 
 # Inspiration
 
@@ -16,13 +18,25 @@ You can find useful resources about similar projects on the following links:
 - https://github.com/BountyMachine
 - https://www.hahwul.com/2020/09/23/amass-go-deep-in-the-sea-with-free-apis/
 
+<br/>
+
 # Philosophy
 
-- **Scalability**: Redscan is scalable. That is to say that there is a Core orchestrating every independent worker avoiding bottleneck in process
-- **Modular**: Modularity is essential. Every Worker are independent and are communicating via message Queues
-- **Fast**: It is fast! It have to stay! Obtains relevant result before other actors
-- **Dynamic**: it was meant to be. Add your worker and wait for the next message to come
-- **Eternal**: Maintaining his own resources (deleting, backup, export, import...) to be ensure data integrity
-- **Debugging**: Nobody is perfect, that is why it log everything
-- **Data Centralization**: All workers publish in the same datalake
-- **Monitoring/alerting**: Detect worker & system failure asap. Alert analysts as soon as a valuable result is found
+- **Scalable**: Redscan's core is orchestrating every independent worker, thus avoiding bottleneck during data processing.
+- **Modular**: Every worker is independent, but all of them are able to communicate with each other via message queues.
+- **Fast**: Redscan is conceived with speed in mind, in order to obtain relevant result before other actors.
+- **Dynamic**: Add your worker and wait for the next message to come.
+- **Eternal**: The tool maintains his own resources to ensure data integrity.
+- **Easy to debug**: Nobody is perfect, that is why Redscan logs everything !
+- **Data centralization**: All workers publish their results in the same datalake.
+- **Monitoring and alerting**: Redscan enables worker and system failures to be detected ASAP, and alerts to be issued in the event of a valuable result found.
+
+<br/>
+
+# Summarized architecture
+
+To better understand the structure of Redscan, here is a diagram showing the interactions between the various components:
+
+<img src="images/redscan-archi-public.png">
+
+> The division between front-end components and workers in the diagram is only used to better the understanding of the inherent structure of the tool.
