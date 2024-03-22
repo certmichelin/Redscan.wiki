@@ -1,98 +1,77 @@
-# Usage
+# Demo Usage
 
-## Demo Usage
+Once your Redscan instance is started, you can connect to https://localhost/ with `demo:demo` credentials to access available services.
 
-Once you Redscan is started. You can connect to https://localhost/ with `demo:demo`.
-
-Here are the services needed for a basic usage.
-
-* Magellan : Front End Asset Management
-* Kibana : Dashboarding the results
-
-### Add scope
-
-First of all, you need a basic knowledge of the target. It can be expressed as a BRAND (google, microsoft...) or as MASTER_DOMAINS. Go to Magellan in the brands section and click on CREATE BRAND button to display options:
-
-Once you add a brand some workers will start automatically to try to find master domain `<brand>.<TLD>`.
-
-Then you can go to master domain and set as inscope domains you want to recon and scan.
-
-At this stage, several Workers will be running on the MASTER_DOMAINS and save data.
+Here are the services needed for a basic usage: 
+* **Magellan** : asset management service.
+* **Kibana** : dashboarding and data aggregation service.
 
 
-### Data visualisation
+## Adding resources to scope (Magellan)
 
-In Magellan you will find what has been identified as vulnerabilities but you can have more data if you go to Kibana.
+To start any scan, you need to input some basic knowledge of the target into Redscan. It can be expressed as a BRAND (google, microsoft...), as some MASTER_DOMAINS (google.com, microsoft.com...) or even as IP ranges. 
 
-Go to `https://localhost` and to Kibana.
+For example, to create a new brand, you can go to Magellan and in the **brands section**, click on the "Create Brand" button. After entering the informations, the entry is added and the workers will automatically start to search some related master domains ressembling `<brand>.<TLD>`.
 
-You will find different Dashboard:
+Then, you can go to the **master domains section** and set as "In Scope" any entries you want to recon and scan. At this stage, several workers will be running on the MASTER_DOMAINS that are in the analysis' scope and start saving interesting data.
+
+
+## Data visualisation (Kibana)
+
+For data capitalization and visualization, you can then go to Kibana, available in the Redscan's home page.
+
+You will find different dashboards (*Kibana's side menu > Analytics > Dashboard*):
 
 |Dashboard| Description|
 |----------|----------|
-|Brands dashboard| Display main informations about Brand index|
-|MasterDomains dashboard|  Display main informations about Master Domain index|
-|Domain Dashboard| Display main informations about Domain index|
-|Service Dashboard| Display main informations about Services index|
-|HttpService Dashboard| Display main informations about Http Service index|
-|Vulnerabilities dashboard| Display main informations about Vulnerabilities index|
-|TypoSquatting Dashboard|Display main informations about Cyber squatting index|
-|DV Dashboard| A dashboard used for retrieving correlate informations|
+|Brands dashboard| Display informations about brands (scan activity, ...)|
+|MasterDomains dashboard|  Display informations about master domains (reviewal and scope status, scan activity, ...)|
+|Domain Dashboard| Display informations about domains found (stats on alive domains, master domains affiliation, top open ports, ...)|
+|Service Dashboard| Display informations about services found (stats on open ports, products, services version, ...)|
+|HttpService Dashboard| Display informations about web services found (stats on technologies, SSL activation, ...)|
+|Vulnerability dashboard| Display informations about vulnerabilities found (stats on severity distribution, categories, URL repartition, ...)|
+|IP dashboard| Display informations about IP addresses found (subnet affiliation, top open ports, ...)|
+|Logs dashboard| Display the logs of every worker activated (proportion of failed jobs, ...)|
+
+<br/>
+
+# Advanced Usage
+
+Some more advanced services are also available in Redscan's homepage, to better correspond to specific use cases. Those are: 
+* **MantisBT** : vulnerability management and ticketing service.
+* **Keycloak Account** : personnal authentication configuration service.
+* **Keycloak Administration** : app wide authentication configuration service.
+* **RabbitMQ** : messaging queues monitoring service.
 
 
-## Advanced Usage
+## Deployment
+### Configuration
+If you want to deploy a more precisely tuned Redscan instance, you **MUST NOT** use the demo mode nor the default configuration.
 
-### Magellan
+You should copy the file `demo/localhost.conf` and set your own secrets and hostname informations to create your custom configuration file. Also, you can put your certificate in `./conf/redscan-rproxy/certs`.
 
-Magellan is the main interaction service with Redscan. It manages Brands, master domains, domains, vulnerabilities as well as displaying filtering result based on the search bar and the available filters.
-
-In addition Magellan is vastly used for scope management. Brands has only one input (is the brands is in scope or not) whereas Master domains and domains have:
-
-- **Reviewed**: Is the master domains or the domains has been reviewed by Human User responsible for asserted the ownership of the target
-- **In Scope**: Set Redscan allowance to interact with the target. Used in conjunction with Reviewed to know which targets to assert ownership.
-
-
-As previously said, Magellan is used in the Recon Phase mainly for scope management and asset inventory.
-It also can be used as a front-end application for the second phase, aka Hunt Phase.
-
-Magellan excels at the vulnerabilities assertion as it is providing a simple and yet efficient way to manage vulnerabilities.
-
-A Vulnerability in Magellan has:
-- **Creation Date**: When the vulnerability first appear
-- **Last Seed Date**: When the vulnerability has been seen the last time (use in concordance with Fixed field)
-- **ACK**: Is the vulnerability has been seen by a Human User? If yes, then the vuln is Aknowledged
-- **False positive**: Is the vuln is a false positive? It has been asserted by the user if ACK
-- **Fixed**: If the vuln has been fixed, asserted by useer
-
-You could also used Magellan for exploring as it's provide a more pleasant approach and faster time response that Kibana for displaying individual datas if you use the provided search bar.
-
-### Deployment
-
-#### Configuration
-  If you want to deploy it you **MUST NOT** use demo mode and not use default configuration.
-
-  Take example of the `demo/localhost.conf` to set your own secret and hostname information.
-
-  Put your certificate in `./conf/redscan-rproxy/certs`
-  then run redscan as follow
-
+Once your configuration is completed, you can run Redscan as follow:
 ```
 python3 red.py --init --init-variables-file='<YOUR_CONF_FILE>'
 ```
 
-#### Keycloak account
-  In order to create user account for Redscan, go to keycloak administration with credentials provided in your conf file.
+### Keycloak account
+In order to create some user accounts in the app, go to the Keycloak Administration service and connect as admin using the credentials provided in your custom configuration file.
 
-#### Secrets
-  Some workers use API keys to have more findings. You can configure them in conf subdirectory. Example `conf/redscan-subfinder/app/config.yaml`
+Once connected, you have to select the "Redscan" realm and then, configure your users' informations (*Users > Add user*).
 
-### Monitoring
-#### Log Dashboard
-  Logs from worker execution are accessible in a Kibana Dashboard called `Log Dashboard`.
 
-#### Dockprom
-  If you want to monitor the Host and container infrastructure you can check data in dockprom :  `http://localhost:3000`
+### Workers' secrets
+Some workers use API keys to retrieve more informations. You can configure those in the "conf" subdirectory (cf. `conf/redscan-subfinder/app/config.yaml`).
 
-#### RabbitMQ
-  If you want to check the queue usage you can go to rabbitMQ admin interaface from the homepage and connect with `guest:guest`
+
+## Monitoring
+### Log Dashboard
+Logs from worker's executions are accessible in a Kibana Dashboard called `Logs Dashboard`, presented above. Additionnal logs for workers can also be retrieved by accessing the docker container logs.
+
+### Grafana
+If you want to monitor the host and containers infrastructure, you can check the data presented in the Grafana instance automatically deployed on `http://localhost:3000`. The credentials in demo mode are `admin:admin`.
+
+### RabbitMQ
+In case you need to monitor queue usage or the communication between workers, you can use the RabbitMQ service. From the Redscan homepage, you can connect to the administration interface using `guest:guest` as your credentials.
 
